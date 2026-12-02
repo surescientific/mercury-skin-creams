@@ -79,7 +79,7 @@
     // limit line
     svg.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", m.t - 14).attr("y2", base).attr("stroke", css("--over")).attr("stroke-width", 2);
     svg.append("text").attr("x", x(1) + 6).attr("y", m.t - 4).attr("font-size", 12).attr("font-weight", 600).attr("fill", css("--over")).text("1 ppm legal limit");
-    if (!narrow) {
+    if (!narrow && x(10000) - x(1) > 320) {
       svg.append("line").attr("x1", x(10000)).attr("x2", x(10000)).attr("y1", m.t - 14).attr("y2", base).attr("stroke", css("--ink-2")).attr("stroke-dasharray", "3 3");
       svg.append("text").attr("x", x(10000) - 6).attr("y", m.t - 4).attr("text-anchor", "end").attr("font-size", 12).attr("fill", css("--ink-2")).text("10,000 ppm = 1% mercury");
     }
