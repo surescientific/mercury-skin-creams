@@ -1,0 +1,439 @@
+<title>Mercury in Skin Creams</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="An analysis of the Zero Mercury Working Group database of mercury-added skin-lightening creams: 1,143 tested samples and 861 government prohibited-list entries.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single reading column (max 1120px) of stacked sections; charts break wider than text.
+   Mercury-steel neutrals, one alarm red reserved for "over the 1 ppm limit". */
+:root {
+  --bg: #f3f5f7;
+  --surface: #ffffff;
+  --ink: #0e1620;
+  --ink-2: #47525f;
+  --muted: #6d7886;
+  --line: #d9dfe6;
+  --grid: #e8ecf0;
+  --over: #c8312f;
+  --over-soft: #fbe3e1;
+  --under: #8d9aa9;
+  --under-soft: #e6eaef;
+  --accent: #23578f;
+  --listed: #8a5a00;
+  --listed-soft: #fbefd6;
+  --seq-0: #f7d4cf;
+  --seq-1: #ec9a8f;
+  --seq-2: #d9584c;
+  --seq-3: #a92622;
+  --seq-4: #6f1210;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.75rem;
+  --step-3: clamp(2rem, 4.5vw, 3rem);
+  --step-4: clamp(2.4rem, 7vw, 4.6rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1217; --surface: #151c24; --ink: #e9eef3; --ink-2: #b0bac5; --muted: #8893a0;
+    --line: #29323d; --grid: #1f2730; --over: #f06a62; --over-soft: #3a1b1b; --under: #6b7785; --under-soft: #222b35;
+    --accent: #7fb2ea; --listed: #e8b452; --listed-soft: #33280f;
+    --seq-0: #4a2320; --seq-1: #7d2f29; --seq-2: #b8433a; --seq-3: #e86c61; --seq-4: #ffb0a6;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1217; --surface: #151c24; --ink: #e9eef3; --ink-2: #b0bac5; --muted: #8893a0;
+  --line: #29323d; --grid: #1f2730; --over: #f06a62; --over-soft: #3a1b1b; --under: #6b7785; --under-soft: #222b35;
+  --accent: #7fb2ea; --listed: #e8b452; --listed-soft: #33280f;
+  --seq-0: #4a2320; --seq-1: #7d2f29; --seq-2: #b8433a; --seq-3: #e86c61; --seq-4: #ffb0a6;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+.prose { max-width: 68ch; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: var(--step-3); font-weight: 700; }
+h3 { font-size: var(--step-1); font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.eyebrow { font-family: var(--font-mono); font-size: var(--step--1); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.lede { font-size: var(--step-1); color: var(--ink-2); line-height: 1.45; }
+.note { font-size: var(--step--1); color: var(--muted); }
+
+/* nav */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.top .wrap { display: flex; align-items: center; gap: 20px; height: 52px; }
+.brandmark { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.brandmark span { font-family: var(--font-mono); font-weight: 600; font-size: 0.8rem; color: var(--over); margin-left: 4px; }
+.top nav { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+.top nav a { color: var(--ink-2); text-decoration: none; font-size: 0.9rem; white-space: nowrap; }
+.top nav a:hover { color: var(--ink); }
+
+/* hero */
+.hero { padding-block: 56px 28px; display: grid; gap: 20px; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; max-width: 16ch; }
+.hero h1 em { font-style: normal; color: var(--over); }
+.hero .lede { max-width: 60ch; }
+.ruler-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 18px 10px; margin-top: 8px; }
+.ruler-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--step--1); color: var(--ink-2); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.chart { width: 100%; overflow-x: auto; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--font-body); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin-top: 18px; }
+.stat { background: var(--surface); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.stat b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat b.red { color: var(--over); }
+.stat span { font-size: var(--step--1); color: var(--ink-2); line-height: 1.35; }
+
+/* sections */
+section.block { padding-block: 64px 8px; display: grid; gap: 18px; scroll-margin-top: 60px; }
+.block > header { display: grid; gap: 10px; }
+.finding { display: grid; gap: 14px; padding-block: 28px; border-top: 1px solid var(--line); }
+.finding:first-of-type { border-top: 0; }
+.finding-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 28px 40px; align-items: start; }
+.finding-grid > * { min-width: 0; }
+.finding .txt { display: grid; gap: 10px; }
+.finding .txt p { color: var(--ink-2); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.panel-title { font-size: var(--step--1); font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.callout { border-left: 3px solid var(--listed); background: var(--listed-soft); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 0.92rem; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: var(--step--1); border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 2px 10px; color: var(--ink-2); white-space: nowrap; }
+.chip b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.flows { display: grid; gap: 14px; margin-top: 14px; }
+.flow h4 { margin: 0 0 6px; font-size: 0.92rem; font-weight: 600; }
+
+/* lookup */
+.controls { display: grid; grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)); gap: 10px; }
+.controls label { display: grid; gap: 4px; font-size: var(--step--1); color: var(--ink-2); font-weight: 500; }
+.controls input, .controls select { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; min-width: 0; }
+.controls input:focus, .controls select:focus { border-color: var(--accent); }
+.result-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: var(--step--1); color: var(--ink-2); }
+.tbl-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: var(--step--1); font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface); position: sticky; top: 0; }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.pname { font-weight: 600; }
+.psub { color: var(--muted); font-size: var(--step--1); }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.b-over { color: var(--over); background: var(--over-soft); }
+.b-under { color: var(--ink-2); background: var(--under-soft); }
+.b-nd { color: var(--ink-2); background: var(--under-soft); }
+.b-na { color: var(--muted); background: var(--under-soft); }
+.b-list { color: var(--listed); background: var(--listed-soft); }
+.more { display: flex; justify-content: center; padding: 12px; }
+button.btn { font: inherit; font-size: 0.9rem; font-weight: 600; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+button.btn:hover { border-color: var(--ink-2); }
+.empty { padding: 28px; text-align: center; color: var(--ink-2); }
+
+/* map */
+.map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: var(--step--1); color: var(--ink-2); }
+.ramp { display: inline-flex; border-radius: 3px; overflow: hidden; vertical-align: middle; margin: 0 6px; }
+.ramp i { width: 22px; height: 10px; display: block; }
+
+/* spotlight */
+.spot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 3vw, 32px); display: grid; gap: 22px; }
+.spot .stats { margin-top: 0; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.two > * { min-width: 0; }
+.barlist { display: grid; gap: 6px; }
+.barrow { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3rem; gap: 10px; align-items: center; font-size: 0.88rem; }
+.barrow .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barrow .track { height: 10px; background: var(--grid); border-radius: 0 4px 4px 0; overflow: hidden; }
+.barrow .fill { height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.barrow .val { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+
+/* health + methods */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.card p, .card li { color: var(--ink-2); font-size: 0.95rem; }
+.card ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+.timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.tl { padding: 12px 16px 0 0; display: grid; gap: 4px; }
+.tl b { font-family: var(--font-mono); font-size: 1.1rem; }
+.tl span { color: var(--ink-2); font-size: 0.92rem; }
+.caveats { display: grid; gap: 12px; counter-reset: c; }
+.caveats li { list-style: none; display: grid; gap: 2px; }
+.caveats ol { padding: 0; margin: 0; display: grid; gap: 14px; }
+footer { margin-top: 72px; padding-block: 28px 48px; border-top: 1px solid var(--line); font-size: var(--step--1); color: var(--ink-2); display: grid; gap: 10px; }
+
+/* tooltip */
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 6px; font-size: 0.8rem; line-height: 1.4; max-width: 260px; opacity: 0; transition: opacity .1s; }
+.tip b { font-weight: 600; }
+.tip .mono { font-size: 0.78rem; }
+
+@media (max-width: 860px) {
+  .finding-grid, .two { grid-template-columns: minmax(0, 1fr); }
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controls label:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .hero { padding-block: 32px 20px; }
+  .top nav { display: none; }
+  .barrow { grid-template-columns: 7rem minmax(0, 1fr) 2.6rem; }
+  table.resp thead { display: none; }
+  table.resp, table.resp tbody, table.resp tr, table.resp td { display: block; width: 100%; }
+  table.resp tr { padding: 12px; border-bottom: 1px solid var(--grid); display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; }
+  table.resp td { padding: 0; border: 0; }
+  table.resp td.c-name { grid-column: 1 / -1; }
+  table.resp td.num { text-align: left; }
+  table.resp td[data-k]::before { content: attr(data-k) " · "; color: var(--muted); font-size: var(--step--1); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brandmark" href="#top">Mercury in Skin Creams<span>Hg</span></a>
+    <nav aria-label="Sections">
+      <a href="#lookup">Check a product</a>
+      <a href="#findings">Findings</a>
+      <a href="#map">Map</a>
+      <a href="#thailand">Thailand &amp; ASEAN</a>
+      <a href="#health">Health &amp; law</a>
+      <a href="#methods">Methods</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="h1">
+    <p class="eyebrow">Analysis of the ZMWG skin-lightening product database</p>
+    <h1 id="h1">Half the creams tested broke the <em>mercury</em> limit.</h1>
+    <p class="lede" id="hero-lede">Of 1,133 skin-lightening products tested by NGOs between 2017 and 2025, 576 contained more than the 1 ppm mercury limit set by the Minamata Convention. Many held thousands of times more.</p>
+    <div class="ruler-card">
+      <div class="ruler-head">
+        <p class="panel-title">Every tested sample, by mercury content (parts per million, log scale)</p>
+        <div class="legend"><span><i style="background:var(--over)"></i>Over 1 ppm</span><span><i style="background:var(--under)"></i>1 ppm or less</span></div>
+      </div>
+      <div class="chart" id="ruler" role="img" aria-label="Dot plot of mercury levels in each tested sample on a log scale from below detection to 74,800 ppm, with the 1 ppm legal limit marked."></div>
+    </div>
+    <div class="stats" id="hero-stats"></div>
+  </section>
+
+  <section class="block" id="lookup" aria-labelledby="h-lookup">
+    <header>
+      <h2 id="h-lookup">Check a product</h2>
+      <p class="prose" style="color:var(--ink-2)">Search 1,143 lab or XRF test results and 861 entries from government prohibited lists. A product that is missing here has not been shown to be safe.</p>
+    </header>
+    <form class="controls" id="filters" role="search" onsubmit="return false">
+      <label for="q">Brand or product
+        <input id="q" type="search" placeholder="e.g. Goree, Faiza, Golden Pearl" autocomplete="off">
+      </label>
+      <label for="f-src">Source
+        <select id="f-src"><option value="all">Tests and lists</option><option value="tested">Tested samples</option><option value="listed">Government lists</option></select>
+      </label>
+      <label for="f-status">Result
+        <select id="f-status"><option value="all">Any result</option><option value="over">Over 1 ppm</option><option value="under">1 ppm or less</option></select>
+      </label>
+      <label for="f-country">Country
+        <select id="f-country"><option value="all">All countries</option></select>
+      </label>
+      <label for="f-sort">Sort
+        <select id="f-sort"><option value="hg">Highest mercury</option><option value="year">Newest</option><option value="brand">Brand A–Z</option></select>
+      </label>
+    </form>
+    <div class="result-meta"><span id="result-count"></span><span>ppm = mg of mercury per kg of product</span></div>
+    <div class="tbl-wrap">
+      <table class="resp" id="results">
+        <thead><tr><th>Product</th><th class="num">Mercury (ppm)</th><th>Result</th><th>Found in</th><th>Made in</th><th class="num">Year</th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="more"><button class="btn" id="more" type="button">Show 25 more</button></div>
+    </div>
+  </section>
+
+  <section class="block" id="findings" aria-labelledby="h-findings">
+    <header>
+      <p class="eyebrow">Findings</p>
+      <h2 id="h-findings">What the data shows</h2>
+    </header>
+
+    <article class="finding">
+      <div class="finding-grid">
+        <div class="txt">
+          <h3>Online shops sold most of the high-mercury creams</h3>
+          <p id="f1-text"></p>
+          <p class="note">Share of tested samples over 1 ppm. Platforms with at least 15 samples; n = samples tested.</p>
+        </div>
+        <div class="panel"><div class="chart" id="c-channel"></div></div>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div class="finding-grid">
+        <div class="txt">
+          <h3>Three countries of manufacture dominate</h3>
+          <p id="f2-text"></p>
+          <div class="flows" id="flows"></div>
+        </div>
+        <div class="panel">
+          <div class="legend" style="margin-bottom:6px"><span><i style="background:var(--over)"></i>Over 1 ppm</span><span><i style="background:var(--under)"></i>1 ppm or less</span></div>
+          <div class="chart" id="c-origin"></div>
+          <p class="note">Country of manufacture as printed on the packaging. Samples with no stated origin are excluded.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div class="finding-grid">
+        <div class="txt">
+          <h3>The same brands turn up again and again</h3>
+          <p id="f3-text"></p>
+          <p class="note">Brands ranked by number of samples over 1 ppm. The second figure is the median mercury level of those samples, in ppm (16k = 16,000). Labels cannot tell genuine from counterfeit products.</p>
+        </div>
+        <div class="panel"><div class="chart" id="c-brands"></div></div>
+      </div>
+    </article>
+
+    <article class="finding">
+      <div class="finding-grid">
+        <div class="txt">
+          <h3>The 2020 ban has not cleared the shelves</h3>
+          <p id="f4-text"></p>
+          <p class="callout">The share of samples over the limit rose from 5% in 2017 to around 90% in 2022–2023. That rise mostly reflects sampling: later rounds deliberately went after products already suspected of containing mercury. It does not show that contamination increased.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Samples over 1 ppm, by year of sampling</div>
+          <div class="chart" id="c-years"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="map" aria-labelledby="h-map">
+    <header>
+      <p class="eyebrow">Where they were found</p>
+      <h2 id="h-map">Samples were bought in 31 countries</h2>
+      <p class="prose" style="color:var(--ink-2)">Circle size shows how many samples were tested in each country. Colour shows the share over 1 ppm. Countries with few samples are less reliable.</p>
+    </header>
+    <div class="panel">
+      <div class="map-legend">
+        <span>Share over 1 ppm:</span>
+        <span>0%<span class="ramp"><i style="background:var(--seq-0)"></i><i style="background:var(--seq-1)"></i><i style="background:var(--seq-2)"></i><i style="background:var(--seq-3)"></i><i style="background:var(--seq-4)"></i></span>100%</span>
+        <span>Circle area = samples tested</span>
+      </div>
+      <div class="chart" id="c-map" role="img" aria-label="World map with circles for each country where samples were bought, sized by number of samples and coloured by share over the limit."></div>
+    </div>
+    <div class="tbl-wrap">
+      <table id="country-table">
+        <thead><tr><th>Country where found</th><th class="num">Tested</th><th class="num">Over 1 ppm</th><th class="num">Share</th><th class="num">Highest (ppm)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="thailand" aria-labelledby="h-th">
+    <header>
+      <p class="eyebrow">Spotlight</p>
+      <h2 id="h-th">Thailand and ASEAN</h2>
+      <p class="prose" style="color:var(--ink-2)">Thailand appears twice in this data: as a market where creams were bought, and as the country of manufacture printed on many of them. ASEAN governments also contribute a large share of the prohibited-list entries.</p>
+    </header>
+    <div class="spot">
+      <div class="stats" id="th-stats"></div>
+      <div class="two">
+        <div>
+          <h3 style="margin-bottom:10px">Highest readings in creams bought in Thailand</h3>
+          <div class="tbl-wrap"><table id="th-top"><thead><tr><th>Product</th><th>Made in</th><th class="num">ppm</th><th class="num">Year</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">ASEAN prohibited-list entries by country</h3>
+          <div class="barlist" id="asean-bars"></div>
+          <p class="note" style="margin-top:10px">Entries in the database from ASEAN member governments, including notices circulated through the ASEAN Post-Marketing Alert System (PMAS). Only 3 entries come from Thailand. Treat that as a gap in what the database has collected, not as evidence that fewer products are banned there.</p>
+          <h3 style="margin:22px 0 10px">Thai-labelled brands over 1 ppm</h3>
+          <div class="chips" id="th-brands"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="health" aria-labelledby="h-health">
+    <header>
+      <p class="eyebrow">Health &amp; law</p>
+      <h2 id="h-health">Why mercury is added and why it is banned</h2>
+    </header>
+    <div class="cols">
+      <div class="card">
+        <h3>How it works</h3>
+        <p>Inorganic mercury salts lighten skin by blocking the production of melanin. That effect is the reason manufacturers add it, even where it is illegal.</p>
+      </div>
+      <div class="card">
+        <h3>What it does to the body</h3>
+        <p>Regular use can cause rashes, discolouration and blotching. Mercury absorbed through the skin can damage the kidneys, nervous system, eyes, lungs, digestive and immune systems. The WHO calls mercury in these products a major public health concern.</p>
+      </div>
+      <div class="card">
+        <h3>Warning signs on a label</h3>
+        <ul>
+          <li>Ingredients such as mercurous chloride, calomel, mercuric, mercurio or hydrargyri</li>
+          <li>No ingredient list, or one in a language you cannot read</li>
+          <li>Claims of very fast whitening, or warnings not to touch silver jewellery</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline" aria-label="Minamata Convention timeline">
+      <div class="tl"><b>2017</b><span>Minamata Convention on Mercury enters into force.</span></div>
+      <div class="tl"><b>2020</b><span>Manufacture, import and export of cosmetics above 1 ppm mercury banned.</span></div>
+      <div class="tl"><b>2025</b><span>Ban extended to mercury-added cosmetics with no concentration threshold.</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="methods" aria-labelledby="h-methods">
+    <header>
+      <p class="eyebrow">Methods</p>
+      <h2 id="h-methods">How to read this data</h2>
+    </header>
+    <div class="two">
+      <div class="card">
+        <h3>Where the data comes from</h3>
+        <p>Two tables published by the Zero Mercury Working Group (ZMWG) and the European Environmental Bureau (EEB), last updated on the source site on 14 October 2025.</p>
+        <ul>
+          <li><b>Tested samples (1,143):</b> creams bought in shops, markets and online by 24 NGOs in 31 countries, 2017–2025. They were measured by handheld X-ray fluorescence (XRF), by laboratory atomic absorption or ICP-OES, or both.</li>
+          <li><b>Prohibited lists (861):</b> products named by 11 authorities, including Brunei's Ministry of Health, Minnesota and California health agencies, EU Safety Gate, ASEAN PMAS, and the Kenya, Uganda and Tanzania standards bureaus.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Limits of the data</h3>
+        <ol class="caveats">
+          <li><b>Not a random sample.</b> From 2019 on, NGOs targeted products already suspected of containing mercury. Rates by year or country describe these samples, not the whole market.</li>
+          <li><b>Some readings are screening only.</b> About 295 of the over-limit results come from XRF without lab confirmation. The source describes one batch of 136 as indicative rather than exact.</li>
+          <li><b>Genuine and counterfeit look the same.</b> The data cannot tell an original product from a fake carrying its brand.</li>
+          <li><b>Names are inconsistent.</b> Brands are spelled in several ways, and 95 list entries have no brand at all. Search for partial names.</li>
+          <li><b>Absence is not safety.</b> A product not listed here may still contain mercury, or other harmful ingredients such as hydroquinone or steroids.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Source:</b> <a href="https://www.zeromercury.org/cream-catalog/" target="_blank" rel="noopener">Mercury findings in skin-lightening products</a> and <a href="https://www.zeromercury.org/mercury-added-skin-lightening-creams-campaign-database/" target="_blank" rel="noopener">its online database</a>, Zero Mercury Working Group / European Environmental Bureau. See also the <a href="https://eeb.org/wp-content/uploads/2022/03/ZMWG-Skin-2022-Report-Final.pdf" target="_blank" rel="noopener">2022 ZMWG report</a>.</p>
+    <p>This is an independent analysis of that public data. ZMWG and EEB take no responsibility for errors in the source data, which is based on one-time testing and on lists published by governments. Neither does this site.</p>
+    <p class="mono" id="build-note"></p>
+  </footer>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="data/data.js"></script>
+<script src="data/land.js"></script>
+<script src="app.js"></script>
